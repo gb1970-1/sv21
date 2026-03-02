@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guess My Vibe – V20 Stable</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+<section id="screen-start" class="screen active">
+<div class="eyes">👀</div>
+<h1 id="mysteryText"></h1>
+<p class="sub">maybe someone you know…</p>
+<button id="tapReveal" class="btnPrimary">tap to reveal</button>
+
+<div class="daily">
+✨ daily vibe ready
+<button id="openDaily" class="btnSmall">open</button>
+</div>
+
+<footer>
+<a href="#" id="link-age">13+</a> ·
+<a href="#" id="link-privacy">privacy</a> ·
+<a href="#" id="link-terms">terms</a> ·
+<a href="#" id="link-imprint">imprint</a>
+</footer>
+</section>
+
+
+<section id="screen-hold" class="screen">
+<div class="eyes">👀</div>
+<h2>did they guess your vibe?</h2>
+<p>hold to reveal</p>
+
+<div id="holdButton">
+<div id="holdRing" aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="90"></circle>
+    <circle class="progress" cx="100" cy="100" r="90"></circle>
+  </svg>
+</div>
+<span class="holdText">HOLD</span>
+</div>
+
+<div class="holdHint" id="holdHint">keep holding…</div>
+
+<button class="back" data-back="screen-start">back</button>
+</section>
+
+
+<section id="screen-result" class="screen">
+<div class="eyes">👀</div>
+<h2>your vibe match</h2>
+
+<div class="card">
+<div class="percent">83%</div>
+<p class="closeGuess">they were almost right 👀</p>
+
+<div class="compare">
+
+<div>
+<p class="label">they guessed</p>
+<div class="pill yellow">chaotic ⚡</div>
+</div>
+
+<div>
+<p class="label">you are</p>
+<div class="pill blue">calm 🔵</div>
+</div>
+
+</div>
+
+<p class="waiting">2 more guesses waiting</p>
+</div>
+
+<div class="reactions" id="reactions">
+  <button data-emoji="👀" aria-label="react eyes">👀</button>
+  <button data-emoji="🔥" aria-label="react fire">🔥</button>
+  <button data-emoji="💀" aria-label="react skull">💀</button>
+  <button data-emoji="💖" aria-label="react heart">💖</button>
+  <button data-emoji="😂" aria-label="react laugh">😂</button>
+</div>
+
+<div class="stack">
+  <button id="sendBack" class="btnPrimary">send vibe back</button>
+
+  <div class="shareRow">
+  <button id="shareStory">share story</button>
+  <button id="shareLink">share link</button>
+  <button id="openMore">more</button>
+  </div>
+
+  <button class="again btnGhost btnSmall" data-back="screen-start">again</button>
+</div>
+</section>
+
+
+<section id="screen-guess" class="screen">
+<div class="eyes">👀</div>
+<h2>guess their vibe</h2>
+
+<div class="modes">
+<button class="mode" data-mode="friends">friends</button>
+<button class="mode" data-mode="crush">crush</button>
+<button class="mode" data-mode="chaos">chaos</button>
+</div>
+
+<div class="grid">
+
+<div class="vibe"><span class="dot blue"></span>easy</div>
+<div class="vibe"><span class="dot pink"></span>friendly</div>
+<div class="vibe"><span class="dot purple"></span>shy</div>
+<div class="vibe"><span class="dot green"></span>confident</div>
+<div class="vibe"><span class="dot yellow"></span>funny</div>
+<div class="vibe"><span class="dot blue"></span>grounded</div>
+
+</div>
+
+<div class="actions">
+<button class="back btnSmall" data-back="screen-result">back</button>
+<button id="sendGuess" class="btnSmall">send</button>
+</div>
+
+</section>
+
+
+<section id="screen-daily" class="screen">
+<h2>today's vibe about you</h2>
+
+<div class="card">
+<p>people see you as romantic 💗</p>
+<p>send 1 vibe today to keep your streak</p>
+</div>
+
+<button id="dailySend" class="btnPrimary">send one vibe</button>
+<button class="back btnGhost btnSmall" data-back="screen-start">done</button>
+</section>
+
+<!-- More modal (icebreakers) -->
+<div class="modalOverlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modalHeader">
+      <div class="modalTitle" id="modalTitle">icebreakers</div>
+      <button class="modalClose" id="modalClose">✕</button>
+    </div>
+    <div class="modalItem" data-copy="be honest… did i get it right? 😅">be honest… did i get it right? 😅</div>
+    <div class="modalItem" data-copy="plot twist: what vibe do *i* give? 👀">plot twist: what vibe do *i* give? 👀</div>
+    <div class="modalItem" data-copy="ok but… friends, crush, or chaos?">ok but… friends, crush, or chaos?</div>
+    <div class="modalItem" data-copy="why that guess? 😭">why that guess? 😭</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
